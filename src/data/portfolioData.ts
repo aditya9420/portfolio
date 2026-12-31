@@ -1,16 +1,9 @@
 export interface Project {
-  id: string;
-  num: string;
   title: string;
-  tagline: string;
+  status: string;
   description: string;
-  problem: string;
-  solution: string;
-  architecture: string[];
   stack: string[];
-  githubUrl: string;
-  liveUrl?: string;
-  featuredStat: { label: string; value: string };
+  repoUrl: string;
 }
 
 export interface SkillCategory {
@@ -66,18 +59,6 @@ export const PORTFOLIO_DATA = {
     portraitFull: "pfp.jpg",
   },
 
-  about: {
-    prologue: "The digital landscape is crowded with ephemeral noise. My objective is the opposite: to architect dependable, database-driven applications that solve concrete human problems through clean code, structured schemas, and intuitive interaction.",
-    paragraph1: "Currently pursuing a Bachelor of Computer Science at Deogiri Institute of Technology and Management Studies, I merge foundational algorithms and data structures with modern web engineering.",
-    paragraph2: "From architecting full-stack agriculture management platforms to implementing production-ready frontend systems, I am at home across both ends of the wire — fluent in C++, Python, JavaScript, and PHP, alongside React, Node.js, and relational database management systems.",
-    stats: [
-      { num: "2027", label: "EXPECTED BCS GRADUATION", note: "Deogiri Institute of Tech & Mgmt" },
-      { num: "4+", label: "CORE PROGRAMMING LANGUAGES", note: "C++, Python, JavaScript, PHP" },
-      { num: "72.8%", label: "HSC BOARD STANDING", note: "Chhatrapati Shahu Maharaj College" },
-      { num: "100%", label: "VERIFIED RESUME SOURCING", note: "No fabricated metrics" },
-    ]
-  },
-
   skills: [
     {
       category: "Core Languages",
@@ -129,6 +110,7 @@ export const PORTFOLIO_DATA = {
       type: "internship",
       description: "Direct industry engagement focusing on software engineering principles, application architecture, and practical system development.",
       bullets: [
+        "Built the React frontend, avatars and FastAPI, Gemini and speech backend for a Conversational AI Avatar.",
         "Collaborated on core software development tasks within a professional engineering workflow.",
         "Applied full-stack web and database principles to deliver functional software modules.",
         "Participated in code reviews, bug fixes, and system feature enhancements."
@@ -162,43 +144,9 @@ export const PORTFOLIO_DATA = {
   ] as ExperienceItem[],
 
   projects: [
-    {
-      id: "e-agri-portal",
-      num: "01",
-      title: "e-Agri Portal",
-      tagline: "Database-driven agricultural logistics & crop management ecosystem",
-      description: "A web-based agriculture management platform engineered to streamline farm operations, soil metrics, and crop logistics through a database-driven architecture and responsive interface.",
-      problem: "Traditional farm and crop record-keeping relies on fragmented paperwork or fragile spreadsheets, resulting in data loss, delayed harvest insights, and operational friction for local farming communities.",
-      solution: "Engineered a centralized, role-based platform with complete CRUD functionality, relational MySQL integrity, and a clean, mobile-first Tailwind interface enabling instant crop logging and yield tracking.",
-      architecture: [
-        "Full CRUD Lifecycle: Secure creation, retrieval, updates, and deletion of crop cycles and farm inventory",
-        "Database Normalization: Structured MySQL relational tables for farmers, crops, soil varieties, and seasons",
-        "Server-Side Processing: PHP backend handling input sanitization, query parameterization, and session state",
-        "Mobile-First Layout: Tailwind CSS styling designed for legibility on mid-tier handheld devices in outdoor lighting"
-      ],
-      stack: ["PHP", "MySQL", "HTML5", "Tailwind CSS"],
-      githubUrl: "https://github.com/aditya9420",
-      featuredStat: { label: "ARCHITECTURAL FOCUS", value: "Relational CRUD & Integrity" }
-    },
-    {
-      id: "editorial-portfolio",
-      num: "02",
-      title: "Cinematic Editorial Portfolio",
-      tagline: "VOX-inspired interactive documentary & dual-engine motion portfolio",
-      description: "An award-winning personal web experience engineered with React, TypeScript, GSAP, and Framer Motion, presenting software engineering accomplishments through documentary storytelling.",
-      problem: "Standard developer portfolios rely on predictable card templates and floating glassmorphism shapes that fail to communicate genuine craft, attention to detail, or deep technical restraint.",
-      solution: "Designed a bespoke editorial system combining a 60fps GPU-accelerated flashlight reveal engine, physical string-pull interaction, SVG grain overlays, and complete accessibility compliance.",
-      architecture: [
-        "Dual Motion Separation: GSAP ScrollTrigger for cinematic timeline reveals; Framer Motion for tactile UI physics",
-        "Flashlight Torchlight Engine: zero-re-render pointer tracking using requestAnimationFrame and CSS custom properties",
-        "Mechanical String Physics: Restrained SVG bezier curve tensioning and multi-thread pulling mechanics",
-        "Strict Accessibility: prefers-reduced-motion fallbacks, keyboard navigation traps, and 100% verified facts"
-      ],
-      stack: ["React", "TypeScript", "GSAP", "Framer Motion", "Tailwind CSS"],
-      githubUrl: "https://github.com/aditya9420",
-      liveUrl: "https://aditya9420.github.io/portfolio",
-      featuredStat: { label: "PERFORMANCE", value: "60 FPS GPU-Accelerated" }
-    }
+    { title: "Conversational AI Avatar", status: "Internship project, Modi Innovations", description: "Hands-free voice conversations with animated avatars. The browser detects when you stop speaking, faster-whisper transcribes the audio, Gemini writes the reply, and Edge TTS speaks it with matching lip movements. Transcripts show live, and latency for each turn is logged to MySQL.", stack: ["React", "FastAPI", "Gemini API", "faster-whisper", "Edge TTS", "MySQL"], repoUrl: "https://github.com/aditya9420/conversational-ai-avatar" },
+    { title: "FarmTrack", status: "", description: "A farming app in Marathi with a weather forecast, an AI assistant, crop disease diagnosis from a photo, crop tracking, market rates and government schemes.", stack: ["React Native", "Node.js", "Express", "MySQL"], repoUrl: "" },
+    { title: "Finance Tracker", status: "", description: "Tracks expenses from payment notifications.", stack: [], repoUrl: "" }
   ] as Project[],
 
   education: [
@@ -250,15 +198,13 @@ export const PORTFOLIO_DATA = {
       id: "tata-genai",
       name: "GenAI Data Analytics Virtual Experience",
       issuer: "Tata (Forage)",
-      category: "AI & Analytics",
-      file: "certificates/certificate_1754659549489.png"
+      category: "AI & Analytics"
     },
     {
       id: "deloitte-analytics",
       name: "Data Analytics Virtual Experience",
       issuer: "Deloitte (Forage)",
-      category: "Business Intelligence",
-      file: "certificates/reactbt.jpeg" // verified reference
+      category: "Business Intelligence"
     },
     {
       id: "mongodb-basics",
@@ -270,7 +216,8 @@ export const PORTFOLIO_DATA = {
       id: "power-bi",
       name: "Power BI Certification",
       issuer: "Cursa",
-      category: "Data Visualization"
+      category: "Data Visualization",
+      file: "certificates/certificate_1754659549489.png"
     }
   ] as Certification[]
 };
